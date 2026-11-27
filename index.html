@@ -1,0 +1,550 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sumit sharma| Resume</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --navy: #071629;
+    --navy2: #102844;
+    --blue: #38bdf8;
+    --white: #f8fafc;
+    --gray: #aab8c8;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(7,22,41,0.94);
+    backdrop-filter: blur(12px);
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263d56;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--blue);
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--blue);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+section {
+    padding: 100px 9%;
+    scroll-margin-top: 65px;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 120px;
+}
+
+.hero-content {
+    max-width: 600px;
+    animation: slideLeft 1s ease;
+}
+
+.hero h3 {
+    color: var(--blue);
+    font-size: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.2;
+    margin: 12px 0;
+}
+
+.hero h2 {
+    color: var(--gray);
+    font-size: 25px;
+}
+
+.hero p {
+    color: var(--gray);
+    margin: 20px 0;
+}
+
+.profile {
+    width: 290px;
+    height: 290px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 5px solid var(--blue);
+    box-shadow: 0 0 35px rgba(56,189,248,.25);
+    animation: float 4s ease-in-out infinite;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--blue);
+    color: #071629;
+    padding: 12px 24px;
+    border-radius: 7px;
+    font-weight: bold;
+    margin: 8px 8px 0 0;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    background: white;
+}
+
+.outline {
+    background: transparent;
+    border: 1px solid var(--blue);
+    color: var(--blue);
+}
+
+.section-title {
+    font-size: 34px;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: var(--blue);
+}
+
+.about, .projects, .contact {
+    background: var(--navy2);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: var(--gray);
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(230px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--navy2);
+    padding: 25px;
+    border: 1px solid #28445f;
+    border-radius: 12px;
+    transition: .35s;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--blue);
+}
+
+.card h3 {
+    color: var(--blue);
+    margin-bottom: 12px;
+}
+
+.card p {
+    color: var(--gray);
+    font-size: 14px;
+}
+
+.skills-grid {
+    max-width: 800px;
+    margin: auto;
+}
+
+.skill {
+    margin-bottom: 22px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.bar {
+    height: 9px;
+    background: #263d56;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: var(--blue);
+    width: 0;
+    border-radius: 20px;
+    transition: width 1.5s ease;
+}
+
+.contact-content {
+    text-align: center;
+}
+
+.contact-content p {
+    color: var(--gray);
+    margin: 12px;
+}
+
+footer {
+    padding: 22px;
+    text-align: center;
+    background: #04101e;
+    color: var(--gray);
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes slideLeft {
+    from { opacity: 0; transform: translateX(-35px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@media(max-width:850px) {
+    header { padding: 15px 5%; }
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--navy2);
+        flex-direction: column;
+        text-align: center;
+        padding: 20px;
+    }
+
+    nav.active { display: flex; }
+
+    .menu-btn { display: block; }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        justify-content: center;
+    }
+
+    .profile {
+        width: 210px;
+        height: 210px;
+    }
+
+    section { padding: 85px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">ANURAG.</div>
+
+    <nav id="navbar">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+</header>
+
+<!-- HOME SECTION -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <h3>Hello, I'm</h3>
+        <h1>sumit sharma</h1>
+        <h2>Computer Science Student</h2>
+
+        <p>
+            Welcome to my personal resume website.
+            I am passionate about technology, programming
+            and learning new skills. I enjoy creating
+            simple and creative web projects.
+        </p>
+
+        <a href="#contact" class="btn">Contact Me</a>
+
+        <a href="documents/resume.pdf"
+           class="btn outline" download>
+           Download Resume
+        </a>
+    </div>
+
+    <img src="profile.jpg.jpeg"
+         alt="sumit Profile Photo"
+         class="profile"
+         onerror="this.src='https://placehold.co/300x300/102844/38bdf8?text=Your+Photo'">
+
+</section>
+
+<!-- ABOUT SECTION -->
+<section class="about reveal" id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-content">
+        <p>
+            My name is sumit sharma.
+            I am a Computer Science student interested
+            in web development and programming.
+
+            I am continuously improving my technical
+            knowledge and practical skills through
+            learning and project development.
+        </p>
+    </div>
+
+</section>
+
+<!-- EDUCATION SECTION -->
+<section id="education" class="reveal">
+
+    <h2 class="section-title">My <span>Education</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Diploma / Polytechnic</h3>
+            <p>Computer Science and Engineering</p>
+            <p>Academic Session: 2026-27</p>
+            <p>College:goverment polytechnic kashipur</p>
+        </div>
+
+        <div class="card">
+            <h3>Technical Learning</h3>
+            <p>HTML, CSS and JavaScript</p>
+            <p>C Programming</p>
+            <p>Computer Fundamentals</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- SKILLS SECTION -->
+<section id="skills" class="about reveal">
+
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills-grid">
+
+        <div class="skill">
+            <div class="skill-info">
+                <span>HTML</span><span>85%</span>
+            </div>
+            <div class="bar">
+                <div class="progress" data-width="85%"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-info">
+                <span>CSS</span><span>75%</span>
+            </div>
+            <div class="bar">
+                <div class="progress" data-width="75%"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-info">
+                <span>JavaScript</span><span>60%</span>
+            </div>
+            <div class="bar">
+                <div class="progress" data-width="60%"></div>
+            </div>
+        </div>
+
+        <div class="skill">
+            <div class="skill-info">
+                <span>C Programming</span><span>70%</span>
+            </div>
+            <div class="bar">
+                <div class="progress" data-width="70%"></div>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects" class="projects reveal">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Dark Frame</h3>
+            <p>
+                A responsive image gallery slider
+                with automatic slideshow, thumbnails
+                and navigation controls.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>My Blog Page</h3>
+            <p>
+                A simple blog website with categories,
+                search functionality and blog posts.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Resume Website</h3>
+            <p>
+                My personal portfolio website showcasing
+                my education, skills and projects.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact reveal">
+
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <div class="contact-content">
+
+        <p>Email: sumit11@gmail.com</p>
+        <p>Location: Uttarakhand, India</p>
+        <p>Roll Number: 25009050034</p>
+
+        <a href="mailto:yourmail@example.com"
+           class="btn">Send Email</a>
+
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 sumit sharma</p>
+    <p>Designed & Developed by sumit sharma</p>
+</footer>
+
+<script>
+
+// Mobile Navigation
+function toggleMenu() {
+    document.getElementById("navbar")
+        .classList.toggle("active");
+}
+
+// Scroll Reveal Animation
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            entry.target.classList.add("show");
+        }
+    });
+}, { threshold: 0.15 });
+
+document.querySelectorAll(".reveal").forEach(section => {
+    observer.observe(section);
+});
+
+// Animated Skill Bars
+const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if(entry.isIntersecting) {
+            const progress = entry.target;
+            progress.style.width = progress.dataset.width;
+            skillObserver.unobserve(progress);
+        }
+    });
+}, { threshold: 0.3 });
+
+document.querySelectorAll(".progress").forEach(bar => {
+    skillObserver.observe(bar);
+});
+
+// Close mobile menu after clicking a link
+document.querySelectorAll("nav a").forEach(link => {
+    link.addEventListener("click", () => {
+        document.getElementById("navbar")
+            .classList.remove("active");
+    });
+});
+
+</script>
+
+</body>
+</html>
